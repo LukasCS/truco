@@ -12,7 +12,6 @@ import 'package:truco/engine/actions.dart';
 import 'package:truco/engine/game.dart';
 import 'package:truco/main.dart';
 import 'package:truco/ui/controllers.dart';
-import 'package:truco/ui/rules_screen.dart';
 import 'package:truco/ui/table_screen.dart';
 
 Future<void> loadFonts() async {
@@ -128,15 +127,5 @@ void main() {
     }
     await snap(tester, '5-hand-over');
     c.dispose();
-  });
-
-  testWidgets('rules', (tester) async {
-    tester.view.physicalSize = const Size(1280, 800);
-    tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(framed(MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(fontFamily: 'Roboto'),
-        home: const RulesScreen())));
-    await snap(tester, '6-rules');
   });
 }

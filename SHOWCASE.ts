@@ -20,6 +20,7 @@
       { file: 'truco-1', alt: 'The start screen with the three ways to play and the rule options.' },
       { file: 'truco-2', alt: 'A hand against the computer: the first trick, the game log and the envido result.' },
       { file: 'truco-3', alt: 'The rival calls truco and the player can answer quiero, no quiero or retruco.' },
+      { file: 'truco-4', alt: 'Two players on one device: the cards stay covered until the next player is ready.' },
       { file: 'truco-5', alt: 'The end of a hand with the computer\'s cards shown.' },
     ],
   },
