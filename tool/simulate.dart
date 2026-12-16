@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 // Plays computer-vs-computer matches and prints the results as JSON.
 // Usage: dart run tool/simulate.dart [matches]
 import 'dart:convert';

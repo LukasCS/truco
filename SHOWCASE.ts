@@ -1,0 +1,25 @@
+  {
+    slug: 'truco',
+    row: 23,
+    skill: 'React Native or Flutter',
+    name: 'Truco chileno',
+    tagline: 'The Chilean card game in one Flutter code base, with online play between browsers and no server.',
+    summary: [
+      'Two-player Chilean Truco with truco, envido, flor and the three-4s options played in southern Chile. Play against a computer player, pass one device between two people, or play online: the host sends an invitation code, the guest sends back an answer code, and the two browsers talk directly over a WebRTC data channel.',
+      'The rules engine is plain Dart with no Flutter imports, so the same code runs in tests, in the browser and on a phone. The host keeps the only copy of the game and sends the guest just the guest\'s view, so the guest never receives the host\'s cards.',
+    ],
+    kinds: ['game'],
+    stack: ['Flutter 3.50', 'Dart', 'WebRTC', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/truco/', label: 'Play in the browser', embed: true },
+    checks: [
+      '44 automated tests: 33 for the rules, 6 for simulation and the online protocol, 5 for the screens.',
+      '3,000 computer matches (50,039 hands, 345,221 moves) with 0 rule bookkeeping errors in 3.65 s; the computer player won 991 of 1,000 matches against random legal moves.',
+      'Release web build served as static files and checked by tools/see_it_run.py (16 of 16). Not run yet: a real two-browser connection, the page in a real browser, the Android APK (Android SDK download blocked in the build workspace) and the iPhone build (needs a Mac and a paid Apple account).',
+    ],
+    shots: [
+      { file: 'truco-1', alt: 'The start screen with the three ways to play and the rule options.' },
+      { file: 'truco-2', alt: 'A hand against the computer: the first trick, the game log and the envido result.' },
+      { file: 'truco-3', alt: 'The rival calls truco and the player can answer quiero, no quiero or retruco.' },
+      { file: 'truco-5', alt: 'The end of a hand with the computer\'s cards shown.' },
+    ],
+  },
