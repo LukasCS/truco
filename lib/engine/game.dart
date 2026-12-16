@@ -152,7 +152,8 @@ class TrucoGame {
     handPoints[0] = 0;
     handPoints[1] = 0;
     redealOfferTo = null;
-    log.add(GameEvent(null, 'Mano $handNumber. Reparte ${_name(dealer)}.'));
+    log.add(GameEvent(null, 'Mano $handNumber.'));
+    log.add(GameEvent(dealer, 'reparte.'));
 
     if (rules.fourFours == FourFoursRule.cambioDeMano) {
       for (final p in [mano, dealer]) {

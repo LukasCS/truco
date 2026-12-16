@@ -15,6 +15,28 @@ const felt = Color(0xFF1F5B3A);
 const feltDark = Color(0xFF17452C);
 const cream = Color(0xFFF3E9D2);
 
+const _secondPerson = {
+  'canta': 'cantas',
+  'dice': 'dices',
+  'juega': 'juegas',
+  'tiene': 'tienes',
+  'suma': 'sumas',
+  'gana': 'ganas',
+  'pide': 'pides',
+  'reparte': 'repartes',
+};
+
+/// "Computadora canta Truco." or, for the person holding the device,
+/// "Tú cantas Truco."
+String phrase(GameController c, int player, String text) {
+  if (!c.isYou(player)) return '${c.nameOf(player)} $text';
+  if (text.startsWith('se va ')) return 'Tú te vas ${text.substring(6)}';
+  final i = text.indexOf(' ');
+  final verb = i < 0 ? text : text.substring(0, i);
+  final rest = i < 0 ? '' : text.substring(i);
+  return 'Tú ${_secondPerson[verb] ?? verb}$rest';
+}
+
 class TableScreen extends StatelessWidget {
   final GameController controller;
   const TableScreen({super.key, required this.controller});
@@ -76,9 +98,9 @@ class _Table extends StatelessWidget {
     final name = controller.nameOf;
     switch (v.phase) {
       case Phase.matchOver:
-        return '${name(v.matchWinner!)} gana el partido ${v.score[v.you]} a ${v.score[v.opp]}.';
+        return phrase(controller, v.matchWinner!, 'gana el partido ${v.score[v.you]} a ${v.score[v.opp]}.');
       case Phase.handOver:
-        return '${name(v.handWinner!)} gana la mano.';
+        return phrase(controller, v.handWinner!, 'gana la mano.');
       case Phase.redealOffer:
         return v.yourTurn
             ? 'Tienes tres cuatros: puedes pedir cambio de mano.'
@@ -87,9 +109,9 @@ class _Table extends StatelessWidget {
         final call = v.callToAnswer;
         if (call != null) {
           final caller = isEnvidoCall(call) ? v.envidoCaller! : v.trucoCaller!;
-          return '${name(caller)} canta ${callNames[call]}. ¿Quieres?';
+          return '${phrase(controller, caller, 'canta ${callNames[call]}.')} ¿Quieres?';
         }
-        if (v.yourTurn) return 'Tu turno, ${name(v.you)}.';
+        if (v.yourTurn) return controller.isYou(v.you) ? 'Tu turno.' : 'Tu turno, ${name(v.you)}.';
         return 'Turno de ${name(v.actor!)}.';
     }
   }
@@ -117,7 +139,7 @@ class _Table extends StatelessWidget {
       if (!wide) return main;
       return Row(children: [
         Expanded(child: main),
-        SizedBox(width: 320, child: _LogPanel(view: view, nameOf: controller.nameOf)),
+        SizedBox(width: 320, child: _LogPanel(view: view, controller: controller)),
       ]);
     });
   }
@@ -289,7 +311,7 @@ class _Actions extends StatelessWidget {
           backgroundColor: danger ? const Color(0xFF8C2F39) : const Color(0xFFE0B04E),
           foregroundColor: danger ? cream : const Color(0xFF2B2111),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 16, fontWeight: FontWeight.w700),
         ),
         onPressed: () => controller.act(a),
         child: Text(a.label),
@@ -311,8 +333,8 @@ class _Actions extends StatelessWidget {
 
 class _LogPanel extends StatelessWidget {
   final PlayerView view;
-  final String Function(int) nameOf;
-  const _LogPanel({required this.view, required this.nameOf});
+  final GameController controller;
+  const _LogPanel({required this.view, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -328,10 +350,10 @@ class _LogPanel extends StatelessWidget {
             itemCount: log.length,
             itemBuilder: (context, i) {
               final e = log[i];
-              final who = e.player == null ? '' : '${nameOf(e.player!)} ';
+              final line = e.player == null ? e.text : phrase(controller, e.player!, e.text);
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Text('$who${e.text}',
+                child: Text(line,
                     style: TextStyle(color: e.player == null ? const Color(0xFFE0B04E) : cream, fontSize: 14)),
               );
             },

@@ -18,6 +18,10 @@ abstract class GameController extends ChangeNotifier {
   String nameOf(int player);
   String get title;
 
+  /// True when [player] is the person holding this device, so messages can
+  /// say "Tú cantas" instead of "Jugador 1 canta".
+  bool isYou(int player) => false;
+
   /// Pass and play only: the screen must be covered until the next player
   /// confirms they are holding the device.
   bool get coverScreen => false;
@@ -58,6 +62,9 @@ class VsComputerController extends GameController {
 
   @override
   String nameOf(int p) => p == 0 ? 'Tú' : 'Computadora';
+
+  @override
+  bool isYou(int player) => player == 0;
 
   @override
   void act(Action a) {
@@ -180,7 +187,10 @@ class OnlineController extends GameController {
   PlayerView? get view => _view;
 
   @override
-  String nameOf(int p) => p == (host != null ? 0 : 1) ? 'Tú' : 'Rival';
+  String nameOf(int p) => isYou(p) ? 'Tú' : 'Rival';
+
+  @override
+  bool isYou(int player) => player == (host != null ? 0 : 1);
 
   @override
   void act(Action a) => host != null ? host!.act(a) : guest!.act(a);
