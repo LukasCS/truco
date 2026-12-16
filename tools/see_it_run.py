@@ -21,6 +21,36 @@ import threading
 import urllib.request
 from pathlib import Path
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = Path(__file__).resolve().parent.parent
 FLUTTER = shutil.which("flutter")
 results = []
@@ -79,7 +109,11 @@ def main():
 
     # Serve the folder at /truco/ like GitHub Pages and fetch the files a browser loads first.
     with tempfile.TemporaryDirectory() as tmp:
-        os.symlink(site, Path(tmp) / "truco")
+        try:
+            os.symlink(site, Path(tmp) / "truco")
+        except OSError:
+            # Windows allows symbolic links only with Developer Mode or administrator rights: copy instead.
+            shutil.copytree(site, Path(tmp) / "truco")
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp)
         handler.log_message = lambda *a: None
         with socketserver.TCPServer(("127.0.0.1", 0), handler) as httpd:
