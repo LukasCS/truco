@@ -66,7 +66,7 @@ class PlayCard extends Action {
   @override
   String get label => 'Jugar $card';
   @override
-  bool operator ==(Object o) => o is PlayCard && o.card == card;
+  bool operator ==(Object other) => other is PlayCard && other.card == card;
   @override
   int get hashCode => card.hashCode;
 }
@@ -79,7 +79,7 @@ class Call extends Action {
   @override
   String get label => callNames[kind]!;
   @override
-  bool operator ==(Object o) => o is Call && o.kind == kind;
+  bool operator ==(Object other) => other is Call && other.kind == kind;
   @override
   int get hashCode => 100 + kind.index;
 }
@@ -93,7 +93,7 @@ class Respond extends Action {
   @override
   String get label => accept ? 'Quiero' : 'No quiero';
   @override
-  bool operator ==(Object o) => o is Respond && o.accept == accept;
+  bool operator ==(Object other) => other is Respond && other.accept == accept;
   @override
   int get hashCode => accept ? 201 : 200;
 }
@@ -106,7 +106,7 @@ class Fold extends Action {
   @override
   String get label => 'Irse al mazo';
   @override
-  bool operator ==(Object o) => o is Fold;
+  bool operator ==(Object other) => other is Fold;
   @override
   int get hashCode => 300;
 }
@@ -120,7 +120,7 @@ class Redeal extends Action {
   @override
   String get label => ask ? 'Pedir cambio de mano' : 'Jugar con estas cartas';
   @override
-  bool operator ==(Object o) => o is Redeal && o.ask == ask;
+  bool operator ==(Object other) => other is Redeal && other.ask == ask;
   @override
   int get hashCode => ask ? 401 : 400;
 }
@@ -132,7 +132,7 @@ class NextHand extends Action {
   @override
   String get label => 'Siguiente mano';
   @override
-  bool operator ==(Object o) => o is NextHand;
+  bool operator ==(Object other) => other is NextHand;
   @override
   int get hashCode => 500;
 }
